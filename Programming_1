@@ -12,9 +12,17 @@ def grade(avg):
 name = input("Enter name: ")
 marks = []
 
-for i in range(5):
-    m = int(input("Enter marks: "))
-    marks.append(m)
+while len(marks) < 5:
+    try:
+        m = int(input("Enter marks: "))
+    except ValueError:
+        print("Error: Please enter a whole number.")
+        continue
+
+    if 0 <= m <= 100:
+        marks.append(m)
+    else:
+        print("Error: Marks must be between 0 and 100.")
 
 total = sum(marks)
 avg = total / 5
